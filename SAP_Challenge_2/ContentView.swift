@@ -1,14 +1,14 @@
 import SwiftUI
 
 struct ContentView: View {
-
+// title+desc+icon+iconcolour
     private let topics: [Topic] = [
         Topic(title: "Create", subtitle: "How a new file is created on disk", icon: "doc.badge.plus", color: .green),
         Topic(title: "Save", subtitle: "How its saved permanently", icon: "tray.and.arrow.down.fill", color: .blue),
         Topic(title: "Open", subtitle: "Opening a file..?", icon: "tray.and.arrow.up.fill", color: .indigo),
         Topic(title: "Edit", subtitle: "Why unsaved changes can vanish", icon: "pencil", color: .orange),
         Topic(title: "Copy", subtitle: "Duplicating data", icon: "doc.on.doc.fill", color: .purple),
-        Topic(title: "Move", subtitle: "Why moving is (usually) instant", icon: "arrow.right.doc.on.clipboard", color: .teal),
+        Topic(title: "Move", subtitle: "Why moving is usually instant", icon: "arrow.right.doc.on.clipboard", color: .teal),
         Topic(title: "Delete", subtitle: "Where deleted files go ", icon: "trash.fill", color: .red),
     ]
 
@@ -34,13 +34,13 @@ struct ContentView: View {
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Storage & persistance")
+            .navigationTitle("Storage & persistance") //our pillar
         }
     }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("What really happens to your files?")
+            Text("What really happens to your files?") 
                 .font(.title3.bold())
             Text("Tap a topic to see what your OS does behind the scenes.")
                 .font(.subheadline)
@@ -51,13 +51,13 @@ struct ContentView: View {
 
     @ViewBuilder
     private func destination(for title: String) -> some View {
-        switch title {
+        switch title { //the topics+nav
         case "Create": CreateFileTopicView()
         case "Save":   SaveFileTopicView()
-        case "open":   OpenFileTopicView()
-        case "edit":   EditFileTopicView()
+        case "Open":   OpenFileTopicView()
+        case "Edit":   EditFileTopicView()
         case "Copy":   CopyFileTopicView()
-        case "move":   MoveFileTopicView()
+        case "Move":   MoveFileTopicView()
         case "Delete": DeleteFileTopicView()
         default:       EmptyView()
         }
@@ -98,3 +98,5 @@ struct TopicCard: View {
 #Preview {
     ContentView()
 }
+
+// the other topics are basically the same thing, explaining e.g. saving, deleting, copying, etc

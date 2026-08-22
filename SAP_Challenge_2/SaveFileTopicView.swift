@@ -14,10 +14,10 @@ struct SaveFileTopicView: View {
             directory: directory,
             inodes: inodes1,
             blocks: blocks1,
-            note: "While you type, your changes live only in RAM w fast n temporary memory. if the app crashed now this text would be lost."
+            note: "While you type, your changes live only in RAM with fast and temporary memory. if the app crashed now this text would be lost."
         )
 
-        // Step 2: press save
+        // Step2: press save
         let state2 = DiskState(
             ramContent: "Hello, this is my report.",
             ramDirty: true,
@@ -96,4 +96,7 @@ struct SaveFileTopicView: View {
     var body: some View {
         StepFlowView(topicTitle: "Saving a file", topicColor: .blue, steps: steps)
     }
+}
+#Preview {
+    SaveFileTopicView()
 }

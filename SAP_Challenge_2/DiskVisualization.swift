@@ -1,7 +1,6 @@
 import SwiftUI
-
+//this is where the table is (the inodes table)
 // MARK: RAM/memory buffer box
-
 struct RAMView: View {
     let label: String
     let content: String?
@@ -204,7 +203,7 @@ struct LegendView: View {
             FlowLayoutHStack {
                 legendItem(color: Color(.systemGray5), label: "Free")
                 legendItem(color: .blue, label: "In use")
-                legendItem(color: .orange, label: "Active/being read")
+                legendItem(color: .orange, label: "Active")
                 legendItem(color: .green, label: "Being written")
                 legendItem(color: .red.opacity(0.45), label: "Just freed")
             }
@@ -247,9 +246,6 @@ struct DiskVisualizationView: View {
 
             if let note = state.note {
                 HStack(alignment: .top, spacing: 8) {
-                    Image(systemName: "lightbulb.fill")
-                        .foregroundStyle(.yellow)
-                        .font(.caption)
                     Text(note)
                         .font(.caption)
                         .foregroundStyle(.secondary)

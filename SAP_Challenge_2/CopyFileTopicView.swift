@@ -15,7 +15,7 @@ struct CopyFileTopicView: View {
             directory: [sourceDir],
             inodes: [sourceInode],
             blocks: blocks,
-            note: "This is the file were about to copy. copying will need to dupe more than just its name."
+            note: "This is the file we're about to copy. Copying will need to duplicate more than just its name."
         )
 
         // step 2: read source into RAM
@@ -23,21 +23,21 @@ struct CopyFileTopicView: View {
         blocksReading[4].state = .highlighted
         blocksReading[5].state = .highlighted
         let state2 = DiskState(
-            ramContent: "Hihi, this is my report.",
+            ramContent: "Hello, this is my report.",
             directory: [sourceDir],
             inodes: [sourceInode],
             blocks: blocksReading,
-            note: "The OS reads the original files data (blks 4 and 5) into memory so it can be written out somewhere new."
+            note: "The OS reads the original files data (blocks 4 and 5) into memory so it can be written out somewhere new."
         )
 
         // Step 3: new inode allocated
         let newInode = InodeRow(id: 9, size: "0 bytes", modified: "—", blocks: [], style: .new)
         let state3 = DiskState(
-            ramContent: "Hihi, this is my report.",
+            ramContent: "Hello, this is my report.",
             directory: [sourceDir],
             inodes: [sourceInode, newInode],
             blocks: blocks,
-            note: "A brand new inode (#9) is reserved for the copy and its completely separate from the originals inode #7"
+            note: "A brand new inode (#9) is reserved for the copy and its completely separate from the originals inode #7."
         )
 
         // step 4: new blocks allocated n data duplicated
@@ -46,11 +46,11 @@ struct CopyFileTopicView: View {
         blocksAfterCopy[11].state = .writing
         let newInodeFilled = InodeRow(id: 9, size: "26 bytes", modified: "10:50 AM", blocks: [10, 11], style: .new)
         let state4 = DiskState(
-            ramContent: "Hihi, this is my report.",
+            ramContent: "Hello, this is my report.",
             directory: [sourceDir],
             inodes: [sourceInode, newInodeFilled],
             blocks: blocksAfterCopy,
-            note: "New data blocks (10 n 11) are allocated, and the bytes are duped into them. There are now TWO physical copies of this content on disk"
+            note: "New data blocks (10 and 11) are allocated, and the bytes are duplicated into them. There are now TWO physical copies of this content on disk."
         )
 
         // Step5: new directory entry
@@ -69,11 +69,11 @@ struct CopyFileTopicView: View {
         return [
             ExplainerStep(
                 title: "Heres our file",
-                explanation: "notes.txt has its own inode and its own data blocks",
+                explanation: "notes.txt has it's own inode and it's own data blocks",
                 state: state1
             ),
             ExplainerStep(
-                title: "The og file is read",
+                title: "The original file is read",
                 explanation: "To copy something, the OS first has to actually read every byte of it.",
                 state: state2
             ),
@@ -83,13 +83,13 @@ struct CopyFileTopicView: View {
                 state: state3
             ),
             ExplainerStep(
-                title: "New blocks store the dupes",
-                explanation: "This is the expensive part of copying: the data itself gets written twice.",
+                title: "New blocks store the duplicates",
+                explanation: "This is the expensive part of copying since the data itself gets written twice.",
                 state: state4
             ),
             ExplainerStep(
                 title: "A new name appears",
-                explanation: "Now 2 independent files exist, diting one never affects the other.",
+                explanation: "Now two independent files exist, editing one never affects the other.",
                 state: state5
             ),
         ]
