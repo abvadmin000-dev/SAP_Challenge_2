@@ -27,7 +27,7 @@ struct MoveFileTopicView: View {
             directory: dir2,
             inodes: [sourceInode],
             blocks: blocks,
-            note: "You drag the file into Downloads. On the SAME disk, a move is really just: remove one directory entry, add another — pointing at the exact same inode."
+            note: "You drag the file into Downloads. On the same disk, a move is basically just removing one directory entry and adding another."
         )
 
         // Step 3: settled in new location, same inode & blocks
@@ -36,7 +36,7 @@ struct MoveFileTopicView: View {
             directory: dir3,
             inodes: [InodeRow(id: 7, size: "26 bytes", modified: "10:42 AM", blocks: [4, 5], style: .new)],
             blocks: blocks,
-            note: "Same inode number (7), same data blocks (4 and 5) — nothing was copied or rewritten, only the folder listing changed."
+            note: "Same inode number (7), same data blocks (4 and 5), nothing was copied or rewritten. Only the folder listing changed."
         )
 
         // Step 4: why it's instant
@@ -45,7 +45,7 @@ struct MoveFileTopicView: View {
             directory: dir4,
             inodes: [sourceInode],
             blocks: blocks,
-            note: "Because a same-disk move never touches the actual data, it takes the same tiny amount of time whether the file is 1 KB or 100 GB."
+            note: "Because a same-disk move never changes the actual data, it takes the same amount of time whether the file is 1 KB or 100 GB."
         )
 
         // Step 5: cross-drive caveat
@@ -53,33 +53,33 @@ struct MoveFileTopicView: View {
             directory: dir4,
             inodes: [sourceInode],
             blocks: blocks,
-            note: "Moving to a DIFFERENT disk (like an external drive) can't reuse the same inode — the OS actually has to Copy the data over, then Delete the original. That's why those moves take longer and show a progress bar."
+            note: "Moving to a different disk (e.g USB drive) cant reuse the same inode. The OS actually has to copy the data over, then delete the original, thats why it takes longer."
         )
 
         return [
             ExplainerStep(
                 title: "The file, before moving",
-                explanation: "Let's track exactly what changes — and what doesn't — when a file moves.",
+                explanation: "Track exactly what changes and what doesnt when a file moves.",
                 state: state1
             ),
             ExplainerStep(
-                title: "You drag it to a new folder",
-                explanation: "Watch the directory panel: the old entry disappears while a new one appears, both pointing at inode 7.",
+                title: "Drag it to a new folder",
+                explanation: "The old entry disappears while a new one appears, and both point at inode 7.",
                 state: state2
             ),
             ExplainerStep(
                 title: "Same inode, same blocks",
-                explanation: "The file's actual data never moved an inch on the physical disk.",
+                explanation: "The files actual data never moved on the physical disk.",
                 state: state3
             ),
             ExplainerStep(
-                title: "That's why it's instant",
-                explanation: "A move on the same disk is just an edit to a tiny directory table, not a data transfer.",
+                title: "Thats why its instant",
+                explanation: "A move on the same disk is just an edit to a small directory table, not a data transfer.",
                 state: state4
             ),
             ExplainerStep(
-                title: "But across two different disks...",
-                explanation: "There, a “move” secretly becomes a Copy followed by a Delete — because inode numbers only make sense within one file system.",
+                title: "Across two different disks",
+                explanation: "A \"move\" becomes a copy then a delete because inode numbers only make sense within one file system (like APFS).",
                 state: state5
             ),
         ]

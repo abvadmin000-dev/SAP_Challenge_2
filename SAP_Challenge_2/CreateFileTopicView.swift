@@ -5,21 +5,21 @@ struct CreateFileTopicView: View {
     private var steps: [ExplainerStep] {
         let baseBlocks = defaultBlocks(used: [0, 1])
 
-        // Step 1: nothing exists yet
+        // step 1: nth exists yet
         let state1 = DiskState(
             blocks: baseBlocks,
-            note: "Blocks 0 and 1 already belong to other files on this disk. Creating notes.txt shouldn't disturb them."
+            note: "Blocks 0 and 1 already belong to other files on this disk so creating notes.txt wont change them."
         )
 
-        // Step 2: a free inode is reserved
+        //step 2: a free inode is reserved
         let inodesStep2 = [InodeRow(id: 7, size: "0 bytes", modified: "—", blocks: [], style: .new)]
         let state2 = DiskState(
             inodes: inodesStep2,
             blocks: baseBlocks,
-            note: "The OS scans its inode table for an unused slot and reserves inode #7 to describe this new file."
+            note: "The OS scans its inode table for an unused slot and reserves inode #7 to describe this new file"
         )
 
-        // Step 3: a directory entry is added
+        // step 3: a directory entry added
         let dirStep3 = [DirectoryRow(name: "notes.txt", inode: 7, style: .new)]
         var inodesStep3 = inodesStep2
         inodesStep3[0].style = .normal
@@ -27,10 +27,10 @@ struct CreateFileTopicView: View {
             directory: dirStep3,
             inodes: inodesStep3,
             blocks: baseBlocks,
-            note: "A files name isnt stored inside the file at all, its just an entry in its folders directory, pointing at an inode number."
+            note: "A files name isnt stored inside the file at all, its just an entry in its folder, pointing to an inode number."
         )
 
-        // Step 4: data blocks allocated
+        // step 4: data blocks allocated
         var blocksStep4 = baseBlocks
         blocksStep4[4].state = .occupied
         blocksStep4[5].state = .occupied
@@ -41,7 +41,7 @@ struct CreateFileTopicView: View {
             directory: dirStep4,
             inodes: inodesStep4,
             blocks: blocksStep4,
-            note: "Blocks 4 and 5 are reserved to hold this file's contents even though nothing has been typed yet."
+            note: "Blocks 4 and 5 are reserved to hold this files contents, even though nothing has been typed yet."
         )
 
         // step 5: done
@@ -49,39 +49,39 @@ struct CreateFileTopicView: View {
             directory: dirStep4,
             inodes: inodesStep4,
             blocks: blocksStep4,
-            note: "notes.txt now exists w a name, metadata record (aka inode), and reserved space on disk"
+            note: "notes.txt now exists with a name, a metadata record (its inode), and reserved space on disk."
         )
         return [
             ExplainerStep(
                 title: "Creating a new file",
-                explanation: "When creating a new file, the OS builds a record for it on disk.",
+                explanation: "When you create a new file, the operating system builds a record for it on the disk.",
                 state: state1
             ),
             ExplainerStep(
-                title: "Inodes",
-                explanation: "Every file needs an inode, which is a small record storing its metadata (size, permissions, timestamps, and where its data lives).",
+                title: "The file gets an inode",
+                explanation: "Every file needs an inode, which is a small record that stores its metadata (size, permissions, timestamps, and where its data lives)",
                 state: state2
             ),
             ExplainerStep(
-                title: "Directory entry",
-                explanation: "The folder itself is a tiny table mapping names to inode numbers. The OS adds a row: “notes.txt” to inode #7.",
+                title: "A directory entry is added",
+                explanation: "A folder is really just a small table that maps names to inode numbers. The OS adds a row connecting the name \"notes.txt\" to inode #7.",
                 state: state3
             ),
             ExplainerStep(
-                title: "Data blocks allocation",
-                explanation: "Because the file can hold content, the OS reserves data blocks on disk and records their addresses inside the inode.",
+                title: "Data blocks are reserved",
+                explanation: "Because the file will hold content, the OS reserves data blocks on the disk and records their location inside the inode.",
                 state: state4
             ),
             ExplainerStep(
-                title: "Yay, the file exists",
-                explanation: "Even tho its empty, notes.txt is now a real and on ur disk with a name, metadata, and space of its own.",
+                title: "The file now exists",
+                explanation: "Even though its empty, notes.txt is now a real file on your disk. It has a name, a metadata record, and its own reserved space",
                 state: state5
             ),
         ]
     }
 
     var body: some View {
-        StepFlowView(topicTitle: "Creating a File", topicColor: .green, steps: steps)
+        StepFlowView(topicTitle: "Creating a new File", topicColor: .green, steps: steps)
     }
 }
 #Preview {

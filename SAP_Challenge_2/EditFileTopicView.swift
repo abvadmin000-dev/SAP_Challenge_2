@@ -17,7 +17,7 @@ struct EditFileTopicView: View {
             directory: directory,
             inodes: inodes,
             blocks: blocks,
-            note: "Right now the copy in memory exactly matches what's saved on disk in blocks 4 and 5."
+            note: "Right now, the copy in memory exactly matches whats saved on disk in blocks 4 and 5."
         )
 
         // Step 2: you type more
@@ -27,7 +27,7 @@ struct EditFileTopicView: View {
             directory: directory,
             inodes: inodes,
             blocks: blocks,
-            note: "You keep typing. Every keystroke only changes the RAM buffer the app usually shows a small “unsaved changes” dot."
+            note: "As you keep typing, every keystroke only changes the RAM buffer."
         )
 
         // Step 3: divergence
@@ -37,7 +37,7 @@ struct EditFileTopicView: View {
             directory: directory,
             inodes: inodes,
             blocks: blocks,
-            note: "Notice: blocks 4 and 5 on disk still hold the OLD, shorter sentence. RAM and disk have now silently diverged."
+            note: "Notice: blocks 4 and 5 on disk still hold the old, shorter sentence so RAM and disk are now different."
         )
 
         // Step 4: the risk
@@ -47,7 +47,7 @@ struct EditFileTopicView: View {
             directory: directory,
             inodes: inodes,
             blocks: blocks,
-            note: "If the app crashes, the power goes out, or you force-quit right now, everything past the last Save is gone for good."
+            note: "If the file crashes, everything since your last save is gone for good."
         )
 
         // Step 5: bridge to save
@@ -57,33 +57,33 @@ struct EditFileTopicView: View {
             directory: directory,
             inodes: inodes,
             blocks: blocks,
-            note: "To make these edits permanent, you need to save then check the “Saving a File” topic to see exactly what that does."
+            note: "To make these edits permanent, you need to save them."
         )
 
         return [
             ExplainerStep(
                 title: "You open the file",
-                explanation: "Editing always starts from a synced state: RAM and disk agree.",
+                explanation: "Editing always starts from a synced state, meaning the copy in RAM and the copy on disk are the same.",
                 state: state1
             ),
             ExplainerStep(
                 title: "You start typing",
-                explanation: "Every character you add updates the inmemory buffer immediately thats why typing feels instant.",
+                explanation: "Every character you add updates the in-memory copy immediately. Thats why typing feels instant.",
                 state: state2
             ),
             ExplainerStep(
-                title: "RAM and disk diverge",
+                title: "RAM and disk disagree",
                 explanation: "The version on screen is now ahead of the version physically stored on disk.",
                 state: state3
             ),
             ExplainerStep(
-                title: "This is risky!",
-                explanation: "Unsaved changes only exist in volatile memory, which is wiped by a crash or power loss.",
+                title: "This is risky",
+                explanation: "Unsaved changes only exist in memory, and memory gets wiped by a crash or a power loss.",
                 state: state4
             ),
             ExplainerStep(
-                title: "Time to Save",
-                explanation: "Saving is what turns \"in-memory edits\" into \"permanent facts on disk.\"",
+                title: "Time to save",
+                explanation: "Saving is what turns \"changes in memory\" into \"permanent facts on disk.\"",
                 state: state5
             ),
         ]

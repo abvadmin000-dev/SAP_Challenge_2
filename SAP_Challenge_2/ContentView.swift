@@ -1,15 +1,15 @@
 import SwiftUI
 
 struct ContentView: View {
-// title+desc+icon+iconcolour
+    // title + subtitle + icon + icon color for each topic card
     private let topics: [Topic] = [
-        Topic(title: "Create", subtitle: "How a new file is created on disk", icon: "doc.badge.plus", color: .green),
-        Topic(title: "Save", subtitle: "How its saved permanently", icon: "tray.and.arrow.down.fill", color: .blue),
-        Topic(title: "Open", subtitle: "Opening a file..?", icon: "tray.and.arrow.up.fill", color: .indigo),
+        Topic(title: "Create", subtitle: "What happens when a new file is made", icon: "doc.badge.plus", color: .green),
+        Topic(title: "Save", subtitle: "How your changes become permanent", icon: "tray.and.arrow.down.fill", color: .blue),
+        Topic(title: "Open", subtitle: "What happens when you open a file", icon: "tray.and.arrow.up.fill", color: .indigo),
         Topic(title: "Edit", subtitle: "Why unsaved changes can vanish", icon: "pencil", color: .orange),
-        Topic(title: "Copy", subtitle: "Duplicating data", icon: "doc.on.doc.fill", color: .purple),
-        Topic(title: "Move", subtitle: "Why moving is usually instant", icon: "arrow.right.doc.on.clipboard", color: .teal),
-        Topic(title: "Delete", subtitle: "Where deleted files go ", icon: "trash.fill", color: .red),
+        Topic(title: "Copy", subtitle: "Why copying duplicates your data", icon: "doc.on.doc.fill", color: .purple),
+        Topic(title: "Move", subtitle: "Why moving a file is usually instant", icon: "arrow.right.doc.on.clipboard", color: .teal),
+        Topic(title: "Delete", subtitle: "Where deleted files actually go", icon: "trash.fill", color: .red),
     ]
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
@@ -34,15 +34,15 @@ struct ContentView: View {
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Storage & persistance") //our pillar
+            .navigationTitle("Storage & Persistence")
         }
     }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("What really happens to your files?") 
+            Text("What really happens to your files?")
                 .font(.title3.bold())
-            Text("Tap a topic to see what your OS does behind the scenes.")
+            Text("Tap a topic to see what your OS does behind the scenes")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -51,7 +51,7 @@ struct ContentView: View {
 
     @ViewBuilder
     private func destination(for title: String) -> some View {
-        switch title { //the topics+nav
+        switch title {
         case "Create": CreateFileTopicView()
         case "Save":   SaveFileTopicView()
         case "Open":   OpenFileTopicView()
@@ -98,5 +98,4 @@ struct TopicCard: View {
 #Preview {
     ContentView()
 }
-
-// the other topics are basically the same thing, explaining e.g. saving, deleting, copying, etc
+//cmd+option+return to get the preview back incase it crashes

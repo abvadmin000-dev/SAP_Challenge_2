@@ -15,7 +15,7 @@ struct DeleteFileTopicView: View {
             directory: plainDir,
             inodes: plainInode,
             blocks: blocks,
-            note: "Before deleting, notes.txt is a fully normal file: named, described, and stored."
+            note: "Before deleting, notes.txt is just a reguar file"
         )
 
         // Step 2: directory entry removed
@@ -23,7 +23,7 @@ struct DeleteFileTopicView: View {
             directory: [],
             inodes: plainInode,
             blocks: blocks,
-            note: "Delete removes the directory entry first. The name “notes.txt” instantly disappears from the folder listing."
+            note: "Delete removes the directory entry first. The name \"notes.txt\" disappears from the folder listing."
         )
 
         // Step 3: inode marked free
@@ -32,7 +32,7 @@ struct DeleteFileTopicView: View {
             directory: [],
             inodes: ghostInode,
             blocks: blocks,
-            note: "Inode #7 is marked as free and returned to the OS's pool but its old bytes may briefly linger before being reused."
+            note: "Inode #7 is marked as free and returned to the OSs pool, but its old data may remain before being reused."
         )
 
         // Step 4: blocks marked free, not erased
@@ -43,7 +43,7 @@ struct DeleteFileTopicView: View {
             directory: [],
             inodes: [],
             blocks: blocksFreeing,
-            note: "Blocks 4 and 5 are marked “available to reuse” but the actual bytes usually aren't wiped yet. This is exactly why filerecovery tools can sometimes undelete files"
+            note: "Blocks 4 and 5 are marked \"available to reuse,\" but the actual bytes usually arent erased yet. This is why you can remove files from the trash with them still being intact"
         )
 
         // Step 5: eventually overwritten
@@ -54,33 +54,33 @@ struct DeleteFileTopicView: View {
             directory: [],
             inodes: [],
             blocks: blocksEmpty,
-            note: "Later when some other file needs space, the OS may hand out these blocks overwriting the old data for good. Until then, “deleted” *pretend theres the =/ symbol here* “destroyed.”"
+            note: "Later, when some other file needs space, the OS may hand out these blocks, overwriting the old data permanently."
         )
 
         return [
             ExplainerStep(
                 title: "The file, before deleting",
-                explanation: "Deleting looks instant on screen, but it actually unfolds in stages.",
+                explanation: "Deleting looks instant on screen, but it actually happens in stages.",
                 state: state1
             ),
             ExplainerStep(
                 title: "The directory entry vanishes",
-                explanation: "This is the part users notice: the name is simply gone from the folder.",
+                explanation: "The file name is gone from the folder.",
                 state: state2
             ),
             ExplainerStep(
                 title: "The inode is marked free",
-                explanation: "The metadata record isn't necessarily erased, just flagged as reusable.",
+                explanation: "The metadata record isnt necessarily erased, its just flagged as reusable.",
                 state: state3
             ),
             ExplainerStep(
                 title: "The data blocks are marked free",
-                explanation: "Crucially: “marked free” is not the same as “erased.” The actual 1s and 0s can still be sitting right there.",
+                explanation: "\"marked free\" is not the same as \"erased\", the actual data can still be sitting there.",
                 state: state4
             ),
             ExplainerStep(
-                title: "Eventually, overwritten",
-                explanation: "Only when a new file claims that same space is the old data truly gone.",
+                title: "Eventually overwritten",
+                explanation: "Only when a new file claims that same space or you permanently delete it, is the old data truly gone.",
                 state: state5
             ),
         ]

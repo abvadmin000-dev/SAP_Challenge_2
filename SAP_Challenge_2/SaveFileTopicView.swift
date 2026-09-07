@@ -14,7 +14,7 @@ struct SaveFileTopicView: View {
             directory: directory,
             inodes: inodes1,
             blocks: blocks1,
-            note: "While you type, your changes live only in RAM with fast and temporary memory. if the app crashed now this text would be lost."
+            note: "While you type, your changes live only in RAM, a fast and temporary memory. If you closed the file or turned off your computer the text would be lost."
         )
 
         // Step2: press save
@@ -24,7 +24,7 @@ struct SaveFileTopicView: View {
             directory: directory,
             inodes: inodes1,
             blocks: blocks1,
-            note: "Pressing save tells the OS to take whats in memory and make it permanent"
+            note: "Pressing Save tells the OS to take what's in memory and make it permanent."
         )
 
         // Step 3: writing to blocks
@@ -36,7 +36,7 @@ struct SaveFileTopicView: View {
             directory: directory,
             inodes: inodes1,
             blocks: blocks1,
-            note: "The OS copies the bytes from your RAM buffer into the files existing data blocks on disk n overwrites the old contents."
+            note: "The OS copies the bytes from your RAM buffer into the file's existing data blocks on disk, overwriting the old contents."
         )
 
         // Step 4: metadata updated
@@ -50,7 +50,7 @@ struct SaveFileTopicView: View {
             directory: directory,
             inodes: inodes4,
             blocks: blocks4,
-            note: "The inodes size and “last modified” timestamp are refreshed to describe the new contents."
+            note: "The inode's size and \"last modified\" timestamp are refreshed to describe the new contents."
         )
 
         // Step 5: saved, in sync
@@ -61,28 +61,28 @@ struct SaveFileTopicView: View {
             directory: directory,
             inodes: inodes5,
             blocks: blocks4,
-            note: "RAM and disk now match. Theyll stay in sync until you type the next character then RAM quietly drifts ahead again."
+            note: "RAM and disk now match. Theyll stay in sync until you edit the file"
         )
 
         return [
             ExplainerStep(
-                title: "uve been typing",
-                explanation: "Your keystrokes are landing in a memory buffer, not on the disk. This is why unsaved work can vanish in a crash.",
+                title: "Typing in the file",
+                explanation: "Your keystrokes are landing in a memory buffer and not on the disk yet. Thats why unsaved work can be lost",
                 state: state1
             ),
             ExplainerStep(
-                title: "You press Save",
-                explanation: "Save is a request and it tells the operating system exactly what to write and where.",
+                title: "Pressing 'save'",
+                explanation: "Save is a request which tells the OS exactly what to write and where to write it.",
                 state: state2
             ),
             ExplainerStep(
                 title: "The OS writes to disk",
-                explanation: "the bytes sitting in RAM are copied into the files actual data blocks replacing what was there bfr.",
+                explanation: "The bytes sitting in RAM are copied into the files actual data blocks, replacing what was there before.",
                 state: state3
             ),
             ExplainerStep(
                 title: "Metadata gets updated",
-                explanation: "soze and modification time are part of the file's identity and they change with every save.",
+                explanation: "Size and \"last modified\" time are part of a files identity, and they change with every save.",
                 state: state4
             ),
             ExplainerStep(
@@ -94,7 +94,7 @@ struct SaveFileTopicView: View {
     }
 
     var body: some View {
-        StepFlowView(topicTitle: "Saving a file", topicColor: .blue, steps: steps)
+        StepFlowView(topicTitle: "Saving a File", topicColor: .blue, steps: steps)
     }
 }
 #Preview {

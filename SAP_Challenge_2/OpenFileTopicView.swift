@@ -15,7 +15,7 @@ struct OpenFileTopicView: View {
             directory: directoryPlain,
             inodes: inodePlain,
             blocks: blocks,
-            note: "Opening starts with just a name. The OS has to translate “notes.txt” into where its bytes actually live."
+            note: "The OS has to figure out where \"notes.txt\"'s bytes live."
         )
 
         // Step 2: directory lookup
@@ -24,7 +24,7 @@ struct OpenFileTopicView: View {
             directory: directoryHighlighted,
             inodes: inodePlain,
             blocks: blocks,
-            note: "The OS looks up “notes.txt” in the directory and discovers it maps to inode #7."
+            note: "The OS looks up \"notes.txt\" in the directory and finds that it maps to inode #7."
         )
 
         // Step 3: inode lookup
@@ -33,7 +33,7 @@ struct OpenFileTopicView: View {
             directory: directoryPlain,
             inodes: inodeHighlighted,
             blocks: blocks,
-            note: "It then reads inode #7's metadata — permissions, size, and, crucially, which blocks hold the data: 4 and 5."
+            note: "It reads inode #7s metadata, permissions, size, and which blocks hold the data, 4 and 5."
         )
 
         // Step 4: blocks read into RAM
@@ -45,7 +45,7 @@ struct OpenFileTopicView: View {
             directory: directoryPlain,
             inodes: inodePlain,
             blocks: blocksHighlighted,
-            note: "The OS reads blocks 4 and 5 from disk and loads their bytes into a memory buffer your app can actually work with."
+            note: "The OS reads blocks 4 and 5 from disk and loads their bytes into a memory buffer."
         )
 
         // Step 5: open
@@ -54,33 +54,33 @@ struct OpenFileTopicView: View {
             directory: directoryPlain,
             inodes: inodePlain,
             blocks: blocks,
-            note: "Your app now holds a “file handle” — a live connection to notes.txt — plus a working copy of its data in RAM, ready to display."
+            note: "Now, theres a live connection to notes.txt + a working copy of its data in RAM, ready to display on your screen."
         )
 
         return [
             ExplainerStep(
-                title: "You doubletap notes.txt",
-                explanation: "A files name is the starting clue — everything else has to be looked up from there.",
+                title: "Opening notes.txt",
+                explanation: "A files name is just a way to identify it, everything else has to be looked up from there.",
                 state: state1
             ),
             ExplainerStep(
-                title: "Directory lookup",
-                explanation: "The OS finds which inode the name points to.",
+                title: "Looking up the name",
+                explanation: "The OS checks the directory to see which inode this files name points to.",
                 state: state2
             ),
             ExplainerStep(
-                title: "Inode lookup",
-                explanation: "The OS reads the file's metadata and finds out exactly which disk blocks to fetch.",
+                title: "Reading the inode",
+                explanation: "The OS reads the files metadata to find out exactly which disk blocks to fetch.",
                 state: state3
             ),
             ExplainerStep(
-                title: "Blocks are read into RAM",
-                explanation: "The raw bytes travel from slow permanent disk into fast temporary memory.",
+                title: "The data is read into RAM",
+                explanation: "The raw bytes travel from the slow, permanent disk into fast, temporary memory.",
                 state: state4
             ),
             ExplainerStep(
                 title: "The file is open",
-                explanation: "What you see on screen is a memory copy the disk version sits untouched until you save again.",
+                explanation: "What you see on screen is just a copy. The version on disk stays untouched until you save again.",
                 state: state5
             ),
         ]
